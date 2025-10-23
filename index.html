@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Typing Speed Test Game</title>
+    <style>
+      :root {
+        --main-color: #1988ff;
+        --accent-color: #00c6ff;
+        --bg-color: #f4f6fa;
+        --text-color: #333;
+        --success-color: #00c851;
+        --error-color: #ff4444;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(
+          135deg,
+          var(--main-color),
+          var(--accent-color)
+        );
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-color);
+        padding: 40px 0;
+      }
+      .game-container {
+        width: 1200px;
+        max-width: 90%;
+        background: white;
+        border-radius: 10px;
+        text-align: center;
+        overflow: hidden;
+        .header {
+          background: linear-gradient(
+            135deg,
+            var(--main-color),
+            var(--accent-color)
+          );
+          padding: 20px;
+          font-size: 30px;
+          color: white;
+          font-weight: bold;
+        }
+        .control {
+          padding: 20px;
+          .info {
+            padding: 20px;
+            background: var(--bg-color);
+            font-size: 18px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            span {
+              color: var(--main-color);
+              font-weight: bold;
+            }
+          }
+          .test-word {
+            display: none;
+            font-size: 45px;
+            font-weight: bold;
+            color: var(--main-color);
+            margin-bottom: 20px;
+            &.show {
+              display: block;
+            }
+          }
+          button.start-playing {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(
+              135deg,
+              var(--main-color),
+              var(--accent-color)
+            );
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: 0.3s;
+            &:focus {
+              outline: none;
+            }
+            &:hover {
+              transform: scale(1.03);
+              box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+            }
+            &.start {
+              display: none;
+            }
+          }
+          input.word-input {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--main-color);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            transition: 0.3s;
+            font-size: 20px;
+            &:focus {
+              outline: none;
+            }
+            &:focus {
+              box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+              border-color: var(--accent-color);
+            }
+          }
+          .words-container {
+            padding: 20px;
+            background: var(--bg-color);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            span.word {
+              display: block;
+              padding: 10px 15px;
+              background: linear-gradient(
+                135deg,
+                var(--main-color),
+                var(--accent-color)
+              );
+              color: white;
+              border-radius: 10px;
+              font-weight: bold;
+              transition: 0.3s;
+              &:hover {
+                transform: scale(1.03);
+                box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+              }
+            }
+          }
+          div.time-and-score-info {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            background: var(--bg-color);
+            border-radius: 10px;
+            font-weight: bold;
+            .time-left {
+              span {
+                color: var(--main-color);
+              }
+            }
+            .score-from {
+              span {
+                color: var(--main-color);
+              }
+            }
+          }
+          .game-over {
+            display: none;
+            margin-top: 20px;
+            font-size: 50px;
+            font-weight: bold;
+            color: var(--error-color);
+            &.show {
+              display: block;
+            }
+          }
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="game-container">
+      <div class="header">Typing Speed Test Game</div>
+      <div class="control">
+        <div class="info">
+          You Are Playing On <span>Normal</span> Level & You Have
+          <span class="seconds">3</span> Seconds To Type The Word
+        </div>
+        <div class="test-word"></div>
+        <button class="start-playing">Start Playing</button>
+        <input type="text" class="word-input" />
+        <div class="words-container">Words Will Show Here</div>
+        <div class="time-and-score-info">
+          <div class="time-left">Time Left: <span>3</span> Seconds</div>
+          <div class="score-from">
+            Score <span class="score">0</span> From <span class="from">30</span>
+          </div>
+        </div>
+        <div class="game-over">💀 Game Over</div>
+      </div>
+    </div>
+    <script>
+      const words = [
+        "Hello",
+        "Programming",
+        "Code",
+        "Javascript",
+        "Town",
+        "Country",
+        "Testing",
+        "Youtube",
+        "Linkedin",
+        "Twitter",
+        "Github",
+        "Leetcode",
+        "Internet",
+        "Python",
+        "Scala",
+        "Destructuring",
+        "Paradigm",
+        "Styling",
+        "Cascade",
+        "Documentation",
+        "Coding",
+        "Funny",
+        "Working",
+        "Dependencies",
+        "Task",
+        "Runner",
+        "Roles",
+        "Test",
+        "Rust",
+        "Playing",
+      ];
+
+      const testWord = document.querySelector(".test-word");
+      const startButton = document.querySelector("button.start-playing");
+      const wordInput = document.querySelector("input.word-input");
+      const wordsContainer = document.querySelector(".words-container");
+      const gameOver = document.querySelector(".game-over");
+
+      let timer;
+      let score = 0;
+      let seconds = 3;
+      document.querySelector(".info .seconds").textContent = seconds;
+
+      startButton.addEventListener("click", startPlaying);
+
+      function startPlaying() {
+        generateWords();
+
+        wordInput.value = "";
+        wordInput.focus();
+
+        clearInterval(timer);
+
+        startButton.classList.add("start");
+
+        let randomWord = words[Math.floor(Math.random() * words.length)];
+        testWord.textContent = randomWord;
+        testWord.classList.add("show");
+
+        generateTimer(randomWord);
+      }
+
+      function generateWords() {
+        wordsContainer.innerHTML = "";
+        words.forEach((word, index) => {
+          wordsContainer.innerHTML += `<span class="word ${word.toLocaleLowerCase()}">${word}</span>`;
+        });
+      }
+
+      function generateTimer(randomWord) {
+        let time = seconds;
+        let timeLeft = setInterval(() => {
+          document.querySelector(".time-left span").textContent = time--;
+        }, 1000);
+
+        timer = setInterval(() => {
+          clearInterval(timeLeft);
+          if (wordInput.value === randomWord.toLowerCase()) {
+            document.querySelector(".score-from .score").textContent = score += 1;
+            let wordIndex = words.indexOf(randomWord);
+            words.splice(wordIndex, 1);
+            startPlaying();
+          } else {
+            gameOver.classList.add("show");
+            clearInterval(timer)
+          }
+        }, `${seconds + 1}000`);
+      }
+    </script>
+  </body>
+</html>
